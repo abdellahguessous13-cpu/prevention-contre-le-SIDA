@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIH Awareness | Prévenir pour protéger</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071321;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #0b1b2b;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #245064;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #36e0d0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #36e0d0;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background: radial-gradient(circle at 80% 40%, #116b7960, transparent 40%),
+                linear-gradient(120deg,#071321,#102c40);
+}
+
+.hero-content {
+    max-width: 750px;
+    animation: apparition 1.2s ease;
+}
+
+.tag {
+    color: #36e0d0;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px,7vw,76px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+h1 span, .section-title span {
+    color: #36e0d0;
+}
+
+.hero p {
+    color: #b9cbd6;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 16px 28px;
+    background: #36e0d0;
+    color: #071321;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #36e0d055;
+}
+
+section {
+    padding: 90px 10%;
+}
+
+.section-title {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: #a8bbc8;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 750px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #102638;
+    padding: 30px;
+    border: 1px solid #1e4858;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #36e0d0;
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #36e0d0;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #b9cbd6;
+    line-height: 1.7;
+}
+
+.dark-section {
+    background: #0b1b2b;
+}
+
+.highlight {
+    border-left: 4px solid #36e0d0;
+    background: #102638;
+    padding: 25px;
+    margin-top: 30px;
+    line-height: 1.8;
+    color: #d4e3eb;
+}
+
+.myth {
+    background: #102638;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 15px;
+}
+
+.myth h3 {
+    color: #36e0d0;
+    margin-bottom: 10px;
+}
+
+.myth p {
+    color: #b9cbd6;
+    line-height: 1.7;
+}
+
+.cta {
+    text-align: center;
+    background: radial-gradient(circle,#124b58,#071321 70%);
+}
+
+.cta h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.cta p {
+    color: #b9cbd6;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #050d17;
+    color: #8da6b6;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 7px;
+        display: inline-block;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✚ VIH AWARENESS</div>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#vih">Comprendre</a>
+        <a href="#transmission">Transmission</a>
+        <a href="#prevention">Prévention</a>
+        <a href="#mythes">Mythes</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+    <div class="hero-content">
+        <div class="tag">INFORMER • SENSIBILISER • PROTÉGER</div>
+
+        <h1>
+            La connaissance est
+            <span>notre meilleure protection.</span>
+        </h1>
+
+        <p>
+            Le VIH et le SIDA concernent toute la société.
+            Comprendre, prévenir et informer sont les premières
+            étapes pour construire un monde sans discrimination
+            et mieux protéger la santé de chacun.
+        </p>
+
+        <a href="#vih" class="btn">Découvrir le VIH →</a>
+    </div>
+</section>
+
+<section id="vih">
+    <h2 class="section-title">
+        Comprendre le <span>VIH</span>
+    </h2>
+
+    <p class="subtitle">
+        Avant de parler de prévention, il est essentiel de
+        comprendre ce que signifie le VIH et comment il agit
+        sur l'organisme.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🧬</div>
+            <h3>Qu'est-ce que le VIH ?</h3>
+            <p>
+                Le VIH est le virus de l'immunodéficience humaine.
+                Il attaque certaines cellules du système immunitaire
+                et affaiblit progressivement les défenses de l'organisme
+                lorsqu'il n'est pas traité.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🩺</div>
+            <h3>Qu'est-ce que le SIDA ?</h3>
+            <p>
+                Le SIDA est le stade avancé de l'infection par le VIH.
+                Il peut apparaître lorsque le système immunitaire
+                est fortement affaibli sans traitement adapté.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💊</div>
+            <h3>Les traitements</h3>
+            <p>
+                Les traitements antirétroviraux permettent de contrôler
+                le VIH, de protéger le système immunitaire et de vivre
+                longtemps en bonne santé.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="highlight">
+        <strong>À retenir :</strong>
+        Être porteur du VIH ne signifie pas automatiquement
+        avoir le SIDA. Un diagnostic précoce et un traitement
+        adapté peuvent changer considérablement la vie d'une personne.
+    </div>
+</section>
+
+<section class="dark-section" id="transmission">
+    <h2 class="section-title">
+        Comment se transmet le <span>VIH ?</span>
+    </h2>
+
+    <p class="subtitle">
+        Connaître les véritables modes de transmission permet
+        d'éviter les idées fausses et de mieux se protéger.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🩸</div>
+            <h3>Le sang</h3>
+            <p>
+                Le VIH peut se transmettre lors d'un contact
+                avec du sang contaminé, notamment par du matériel
+                d'injection partagé ou non stérile.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧬</div>
+            <h3>Certains fluides corporels</h3>
+            <p>
+                Le virus peut être transmis lors de rapports sexuels
+                sans protection adaptée, par certains fluides corporels.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤱</div>
+            <h3>De la mère à l'enfant</h3>
+            <p>
+                Une transmission peut survenir pendant la grossesse,
+                l'accouchement ou l'allaitement. Un suivi médical
+                et des traitements permettent de réduire fortement
+                ce risque.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="highlight">
+        Le VIH ne se transmet pas par les poignées de main,
+        les câlins, les repas partagés, les toilettes publiques
+        ou les moustiques.
+    </div>
+</section>
+
+<section id="prevention">
+    <h2 class="section-title">
+        Les moyens de <span>prévention</span>
+    </h2>
+
+    <p class="subtitle">
+        La prévention repose sur l'information, les gestes adaptés
+        et l'accès aux services de santé.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>Se protéger</h3>
+            <p>
+                Utiliser correctement les moyens de protection
+                recommandés, notamment les préservatifs, réduit
+                le risque de transmission sexuelle du VIH.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔬</div>
+            <h3>Se faire dépister</h3>
+            <p>
+                Le dépistage permet de connaître son statut
+                sérologique et d'accéder rapidement à une prise
+                en charge si nécessaire.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💉</div>
+            <h3>La PrEP et la PEP</h3>
+            <p>
+                La PrEP est un traitement préventif destiné à
+                certaines personnes exposées au VIH. La PEP est
+                un traitement d'urgence après une exposition
+                possible. Elle doit commencer au plus vite et
+                au maximum dans les 72 heures, avec un professionnel
+                de santé.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">❤️</div>
+            <h3>Le soutien médical</h3>
+            <p>
+                Les personnes vivant avec le VIH peuvent bénéficier
+                de traitements et d'un accompagnement médical.
+                Le soutien sans jugement est essentiel.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="dark-section" id="mythes">
+    <h2 class="section-title">
+        Mythes et <span>réalités</span>
+    </h2>
+
+    <p class="subtitle">
+        La désinformation favorise la peur et la discrimination.
+        Voici quelques faits essentiels.
+    </p>
+
+    <div class="myth">
+        <h3>❌ Mythe : Le VIH se transmet par un câlin.</h3>
+        <p>
+            ✅ Réalité : Le VIH ne se transmet pas par les contacts
+            physiques ordinaires, les embrassades ou les poignées de main.
+        </p>
+    </div>
+
+    <div class="myth">
+        <h3>❌ Mythe : Le VIH et le SIDA sont identiques.</h3>
+        <p>
+            ✅ Réalité : Le VIH est le virus. Le SIDA est le stade
+            avancé de l'infection.
+        </p>
+    </div>
+
+    <div class="myth">
+        <h3>❌ Mythe : Une personne vivant avec le VIH ne peut pas vivre normalement.</h3>
+        <p>
+            ✅ Réalité : Grâce aux traitements, les personnes vivant
+            avec le VIH peuvent mener une vie longue et active.
+        </p>
+    </div>
+
+    <div class="myth">
+        <h3>❌ Mythe : On peut reconnaître le VIH à l'apparence.</h3>
+        <p>
+            ✅ Réalité : Seul un test de dépistage permet de connaître
+            son statut sérologique.
+        </p>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Brisons le silence. <span>Pas les droits.</span></h2>
+
+    <p>
+        Informer, prévenir et soutenir.
+        Chaque personne mérite le respect, la dignité
+        et l'accès aux soins.
+    </p>
+
+    <a href="#accueil" class="btn">Retour en haut ↑</a>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 VIH AWARENESS | Projet de sensibilisation</p>
+    <p style="margin-top:12px;">
+        Informer pour prévenir. Comprendre pour agir.
+    </p>
+</footer>
+
+</body>
+</html>
