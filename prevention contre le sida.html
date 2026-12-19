@@ -4,231 +4,298 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIH Awareness | Prévenir pour protéger</title>
+<title>VIH Awareness | Comprendre pour agir</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#07111f;
+  --panel:#102238;
+  --cyan:#36e0d0;
+  --blue:#438cff;
+  --white:#f3f8ff;
+  --muted:#a9b9ca;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #071321;
-    color: white;
+  font-family:Outfit,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.7;
 }
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: #0b1b2b;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    border-bottom: 1px solid #245064;
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  background:rgba(7,17,31,.9);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #36e0d033;
+}
+
+.nav {
+  max-width:1250px;
+  margin:auto;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
 }
 
 .logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #36e0d0;
+  font-size:21px;
+  font-weight:900;
+}
+
+.logo span {color:var(--cyan)}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-    font-size: 14px;
+  font-size:12px;
+  color:var(--muted);
+  transition:.3s;
 }
 
-nav a:hover {
-    color: #36e0d0;
-}
+nav a:hover {color:var(--cyan)}
 
 .hero {
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
-    padding: 80px 10%;
-    background: radial-gradient(circle at 80% 40%, #116b7960, transparent 40%),
-                linear-gradient(120deg,#071321,#102c40);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:140px 8% 80px;
+  background:
+  linear-gradient(90deg,#07111ff5 0%,#07111fba 55%,#07111f35 100%),
+  url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85") center/cover;
 }
 
-.hero-content {
-    max-width: 750px;
-    animation: apparition 1.2s ease;
-}
+.hero-content {max-width:760px}
 
 .tag {
-    color: #36e0d0;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
+  color:var(--cyan);
+  font-size:12px;
+  letter-spacing:4px;
+  font-weight:700;
+  margin-bottom:20px;
 }
 
 h1 {
-    font-size: clamp(42px,7vw,76px);
-    line-height: 1.1;
-    margin-bottom: 25px;
+  font-size:clamp(48px,8vw,92px);
+  line-height:1.05;
+  font-weight:900;
 }
 
-h1 span, .section-title span {
-    color: #36e0d0;
-}
+h1 span {color:var(--cyan)}
 
 .hero p {
-    color: #b9cbd6;
-    font-size: 18px;
-    line-height: 1.8;
+  margin:25px 0 32px;
+  max-width:620px;
+  font-size:18px;
+  color:#d0dce8;
 }
 
 .btn {
-    display: inline-block;
-    margin-top: 35px;
-    padding: 16px 28px;
-    background: #36e0d0;
-    color: #071321;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 7px;
-    transition: 0.3s;
+  display:inline-block;
+  padding:14px 28px;
+  border-radius:8px;
+  background:var(--cyan);
+  color:#07111f;
+  font-weight:800;
+  transition:.3s;
 }
 
-.btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px #36e0d055;
-}
+.btn:hover {transform:translateY(-4px)}
 
 section {
-    padding: 90px 10%;
+  padding:95px 8%;
+  scroll-margin-top:75px;
 }
 
-.section-title {
-    font-size: 38px;
-    margin-bottom: 20px;
+.dark {background:#0a192a}
+
+.heading {
+  max-width:760px;
+  margin-bottom:40px;
 }
 
-.subtitle {
-    color: #a8bbc8;
-    line-height: 1.8;
-    margin-bottom: 40px;
-    max-width: 750px;
+h2 {
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.15;
+  margin-bottom:18px;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-    gap: 22px;
+p {color:var(--muted)}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:22px;
 }
 
 .card {
-    background: #102638;
-    padding: 30px;
-    border: 1px solid #1e4858;
-    border-radius: 14px;
-    transition: 0.3s;
+  background:var(--panel);
+  border:1px solid #36e0d022;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.3s;
 }
 
 .card:hover {
-    transform: translateY(-7px);
-    border-color: #36e0d0;
+  transform:translateY(-7px);
+  border-color:var(--cyan);
 }
 
-.icon {
-    font-size: 35px;
-    margin-bottom: 20px;
+.card img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
 }
+
+.card-content {padding:24px}
 
 .card h3 {
-    color: #36e0d0;
-    margin-bottom: 15px;
+  color:var(--cyan);
+  margin-bottom:10px;
 }
 
-.card p {
-    color: #b9cbd6;
-    line-height: 1.7;
+.card p {font-size:14px}
+
+.split {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
 }
 
-.dark-section {
-    background: #0b1b2b;
+.large-image {
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:18px;
+  border:1px solid #36e0d055;
 }
 
-.highlight {
-    border-left: 4px solid #36e0d0;
-    background: #102638;
-    padding: 25px;
-    margin-top: 30px;
-    line-height: 1.8;
-    color: #d4e3eb;
+.stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:18px;
+  margin:30px 0;
+}
+
+.stat {
+  padding:25px;
+  background:linear-gradient(145deg,#122b43,#0c1b2d);
+  border:1px solid #36e0d033;
+  border-radius:14px;
+}
+
+.stat h3 {
+  font-size:29px;
+  color:var(--cyan);
+}
+
+.stat p {font-size:14px}
+
+.region {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:15px 18px;
+  background:var(--panel);
+  border-radius:9px;
+  margin:10px 0;
+}
+
+.region strong {color:var(--cyan)}
+
+.notice {
+  margin-top:30px;
+  padding:24px;
+  border-left:4px solid var(--cyan);
+  background:#36e0d010;
+  border-radius:0 12px 12px 0;
+}
+
+.notice strong {color:var(--cyan)}
+
+.list {
+  margin-top:20px;
+}
+
+.list li {
+  list-style:none;
+  padding:13px 0;
+  border-bottom:1px solid #ffffff15;
+  color:#d2deea;
+}
+
+.list li::before {
+  content:"✦";
+  color:var(--cyan);
+  margin-right:12px;
+}
+
+.banner-image {
+  width:100%;
+  height:330px;
+  object-fit:cover;
+  border-radius:18px;
+  margin:30px 0;
 }
 
 .myth {
-    background: #102638;
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 15px;
+  padding:23px;
+  margin:15px 0;
+  background:var(--panel);
+  border-radius:12px;
 }
 
 .myth h3 {
-    color: #36e0d0;
-    margin-bottom: 10px;
+  color:var(--cyan);
+  margin-bottom:8px;
 }
 
-.myth p {
-    color: #b9cbd6;
-    line-height: 1.7;
-}
-
-.cta {
-    text-align: center;
-    background: radial-gradient(circle,#124b58,#071321 70%);
-}
-
-.cta h2 {
-    font-size: 40px;
-    margin-bottom: 20px;
-}
-
-.cta p {
-    color: #b9cbd6;
-    line-height: 1.8;
+.source {
+  font-size:12px;
+  margin-top:25px;
 }
 
 footer {
-    text-align: center;
-    padding: 35px;
-    background: #050d17;
-    color: #8da6b6;
+  padding:55px 8%;
+  text-align:center;
+  background:#040b14;
+  border-top:1px solid #36e0d033;
 }
 
-@keyframes apparition {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+footer h2 {color:var(--cyan)}
+
+footer p {font-size:13px;margin-top:10px}
+
+@media(max-width:800px) {
+  .nav {flex-direction:column}
+  nav {justify-content:center}
+  .split {grid-template-columns:1fr}
 }
 
-@media(max-width:700px) {
-    header {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    nav a {
-        margin: 7px;
-        display: inline-block;
-    }
-
-    section {
-        padding: 65px 7%;
-    }
+@media(max-width:500px) {
+  section {padding:70px 6%}
+  .hero {padding-left:6%;padding-right:6%}
+  .region {flex-direction:column}
 }
 </style>
 </head>
@@ -236,264 +303,289 @@ footer {
 <body>
 
 <header>
-    <div class="logo">✚ VIH AWARENESS</div>
-
-    <nav>
-        <a href="#accueil">Accueil</a>
-        <a href="#vih">Comprendre</a>
-        <a href="#transmission">Transmission</a>
-        <a href="#prevention">Prévention</a>
-        <a href="#mythes">Mythes</a>
-    </nav>
+<div class="nav">
+  <a href="#accueil" class="logo">VIH<span>+</span> AWARENESS</a>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#comprendre">Comprendre</a>
+    <a href="#transmission">Transmission</a>
+    <a href="#prevention">Prévention</a>
+    <a href="#monde">Monde</a>
+    <a href="#mythes">Mythes</a>
+  </nav>
+</div>
 </header>
 
 <main>
 
+<!-- ACCUEIL -->
 <section class="hero" id="accueil">
-    <div class="hero-content">
-        <div class="tag">INFORMER • SENSIBILISER • PROTÉGER</div>
-
-        <h1>
-            La connaissance est
-            <span>notre meilleure protection.</span>
-        </h1>
-
-        <p>
-            Le VIH et le SIDA concernent toute la société.
-            Comprendre, prévenir et informer sont les premières
-            étapes pour construire un monde sans discrimination
-            et mieux protéger la santé de chacun.
-        </p>
-
-        <a href="#vih" class="btn">Découvrir le VIH →</a>
-    </div>
+<div class="hero-content">
+  <div class="tag">SCIENCE • SANTÉ • SENSIBILISATION</div>
+  <h1>COMPRENDRE<br>POUR <span>AGIR.</span></h1>
+  <p>
+    Découvre la vérité sur le VIH et le sida.
+    Comprendre les modes de transmission, connaître les moyens
+    de prévention et combattre les idées reçues sont essentiels.
+  </p>
+  <a href="#comprendre" class="btn">Explorer le sujet ↗</a>
+</div>
 </section>
 
-<section id="vih">
-    <h2 class="section-title">
-        Comprendre le <span>VIH</span>
-    </h2>
+<!-- COMPRENDRE -->
+<section id="comprendre">
+<div class="heading">
+  <div class="tag">01 / COMPRENDRE</div>
+  <h2>VIH et SIDA : quelle différence ?</h2>
+  <p>Deux termes souvent confondus, mais qui ne désignent pas la même chose.</p>
+</div>
 
-    <p class="subtitle">
-        Avant de parler de prévention, il est essentiel de
-        comprendre ce que signifie le VIH et comment il agit
-        sur l'organisme.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">🧬</div>
-            <h3>Qu'est-ce que le VIH ?</h3>
-            <p>
-                Le VIH est le virus de l'immunodéficience humaine.
-                Il attaque certaines cellules du système immunitaire
-                et affaiblit progressivement les défenses de l'organisme
-                lorsqu'il n'est pas traité.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🩺</div>
-            <h3>Qu'est-ce que le SIDA ?</h3>
-            <p>
-                Le SIDA est le stade avancé de l'infection par le VIH.
-                Il peut apparaître lorsque le système immunitaire
-                est fortement affaibli sans traitement adapté.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">💊</div>
-            <h3>Les traitements</h3>
-            <p>
-                Les traitements antirétroviraux permettent de contrôler
-                le VIH, de protéger le système immunitaire et de vivre
-                longtemps en bonne santé.
-            </p>
-        </div>
-
+<div class="split">
+<div>
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=85" alt="Recherche scientifique en laboratoire">
+    <div class="card-content">
+      <h3>Le VIH</h3>
+      <p>
+        Le virus de l'immunodéficience humaine attaque certaines cellules
+        du système immunitaire, notamment les lymphocytes CD4.
+      </p>
     </div>
-
-    <div class="highlight">
-        <strong>À retenir :</strong>
-        Être porteur du VIH ne signifie pas automatiquement
-        avoir le SIDA. Un diagnostic précoce et un traitement
-        adapté peuvent changer considérablement la vie d'une personne.
+  </div>
+  <br>
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=85" alt="Professionnel de santé">
+    <div class="card-content">
+      <h3>Le SIDA</h3>
+      <p>
+        Le syndrome d'immunodéficience acquise est le stade le plus avancé
+        de l'infection par le VIH, lorsque le système immunitaire est
+        fortement affaibli.
+      </p>
     </div>
+  </div>
+</div>
+
+<img class="large-image"
+src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1100&q=85"
+alt="Équipement médical et recherche scientifique">
+</div>
+
+<div class="notice">
+  <p><strong>À retenir :</strong> être séropositif ne signifie pas automatiquement avoir le sida. Les traitements permettent de contrôler le VIH.</p>
+</div>
 </section>
 
-<section class="dark-section" id="transmission">
-    <h2 class="section-title">
-        Comment se transmet le <span>VIH ?</span>
-    </h2>
+<!-- TRANSMISSION -->
+<section class="dark" id="transmission">
+<div class="heading">
+  <div class="tag">02 / TRANSMISSION</div>
+  <h2>Comment le VIH se transmet-il ?</h2>
+  <p>Le VIH se transmet dans certaines situations précises.</p>
+</div>
 
-    <p class="subtitle">
-        Connaître les véritables modes de transmission permet
-        d'éviter les idées fausses et de mieux se protéger.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">🩸</div>
-            <h3>Le sang</h3>
-            <p>
-                Le VIH peut se transmettre lors d'un contact
-                avec du sang contaminé, notamment par du matériel
-                d'injection partagé ou non stérile.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🧬</div>
-            <h3>Certains fluides corporels</h3>
-            <p>
-                Le virus peut être transmis lors de rapports sexuels
-                sans protection adaptée, par certains fluides corporels.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🤱</div>
-            <h3>De la mère à l'enfant</h3>
-            <p>
-                Une transmission peut survenir pendant la grossesse,
-                l'accouchement ou l'allaitement. Un suivi médical
-                et des traitements permettent de réduire fortement
-                ce risque.
-            </p>
-        </div>
-
+<div class="grid">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=900&q=85" alt="Don de sang">
+    <div class="card-content">
+      <h3>Le sang</h3>
+      <p>Le contact avec du sang contaminé peut transmettre le VIH, notamment par le partage de matériel d'injection.</p>
     </div>
+  </div>
 
-    <div class="highlight">
-        Le VIH ne se transmet pas par les poignées de main,
-        les câlins, les repas partagés, les toilettes publiques
-        ou les moustiques.
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="Consultation médicale">
+    <div class="card-content">
+      <h3>Transmission sexuelle</h3>
+      <p>Une transmission est possible lors de rapports sexuels sans protection avec une personne ayant une charge virale transmissible.</p>
     </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=900&q=85" alt="Mère et bébé">
+    <div class="card-content">
+      <h3>Mère et enfant</h3>
+      <p>Le VIH peut être transmis pendant la grossesse, l'accouchement ou l'allaitement. Un suivi médical réduit fortement ce risque.</p>
+    </div>
+  </div>
+</div>
+
+<div class="notice">
+  <p>Le VIH ne se transmet pas par les câlins, les poignées de main, les toilettes publiques, les moustiques ou le partage d'un repas.</p>
+</div>
 </section>
 
+<!-- PREVENTION -->
 <section id="prevention">
-    <h2 class="section-title">
-        Les moyens de <span>prévention</span>
-    </h2>
+<div class="heading">
+  <div class="tag">03 / PRÉVENTION</div>
+  <h2>Prévenir, c'est protéger.</h2>
+  <p>La prévention et l'information sont essentielles dans la lutte contre le VIH.</p>
+</div>
 
-    <p class="subtitle">
-        La prévention repose sur l'information, les gestes adaptés
-        et l'accès aux services de santé.
-    </p>
+<img class="banner-image"
+src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1600&q=85"
+alt="Équipe de professionnels de santé">
 
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">🛡️</div>
-            <h3>Se protéger</h3>
-            <p>
-                Utiliser correctement les moyens de protection
-                recommandés, notamment les préservatifs, réduit
-                le risque de transmission sexuelle du VIH.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🔬</div>
-            <h3>Se faire dépister</h3>
-            <p>
-                Le dépistage permet de connaître son statut
-                sérologique et d'accéder rapidement à une prise
-                en charge si nécessaire.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">💉</div>
-            <h3>La PrEP et la PEP</h3>
-            <p>
-                La PrEP est un traitement préventif destiné à
-                certaines personnes exposées au VIH. La PEP est
-                un traitement d'urgence après une exposition
-                possible. Elle doit commencer au plus vite et
-                au maximum dans les 72 heures, avec un professionnel
-                de santé.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">❤️</div>
-            <h3>Le soutien médical</h3>
-            <p>
-                Les personnes vivant avec le VIH peuvent bénéficier
-                de traitements et d'un accompagnement médical.
-                Le soutien sans jugement est essentiel.
-            </p>
-        </div>
-
+<div class="grid">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=85" alt="Matériel médical">
+    <div class="card-content">
+      <h3>Protection</h3>
+      <p>L'utilisation correcte du préservatif réduit le risque de transmission sexuelle du VIH.</p>
     </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=85" alt="Laboratoire de dépistage">
+    <div class="card-content">
+      <h3>Dépistage</h3>
+      <p>Le dépistage permet de connaître son statut sérologique et d'accéder à une prise en charge adaptée.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=85" alt="Médicaments">
+    <div class="card-content">
+      <h3>Traitements</h3>
+      <p>Les traitements antirétroviraux permettent de contrôler le virus et de préserver la santé.</p>
+    </div>
+  </div>
+</div>
+
+<div class="notice">
+  <p>Une personne sous traitement avec une charge virale durablement indétectable ne transmet pas le VIH par voie sexuelle.</p>
+</div>
 </section>
 
-<section class="dark-section" id="mythes">
-    <h2 class="section-title">
-        Mythes et <span>réalités</span>
-    </h2>
+<!-- MONDE -->
+<section class="dark" id="monde">
+<div class="heading">
+  <div class="tag">04 / SITUATION MONDIALE</div>
+  <h2>Le VIH/SIDA dans le monde.</h2>
+  <p>Le VIH concerne tous les continents, mais sa répartition géographique est inégale.</p>
+</div>
 
-    <p class="subtitle">
-        La désinformation favorise la peur et la discrimination.
-        Voici quelques faits essentiels.
-    </p>
+<img class="banner-image"
+src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1600&q=85"
+alt="Vue de la planète Terre depuis l'espace">
 
-    <div class="myth">
-        <h3>❌ Mythe : Le VIH se transmet par un câlin.</h3>
-        <p>
-            ✅ Réalité : Le VIH ne se transmet pas par les contacts
-            physiques ordinaires, les embrassades ou les poignées de main.
-        </p>
-    </div>
+<h3 style="color:var(--cyan)">Les chiffres mondiaux en 2024</h3>
 
-    <div class="myth">
-        <h3>❌ Mythe : Le VIH et le SIDA sont identiques.</h3>
-        <p>
-            ✅ Réalité : Le VIH est le virus. Le SIDA est le stade
-            avancé de l'infection.
-        </p>
-    </div>
+<div class="stats">
+  <div class="stat">
+    <h3>40,8 millions</h3>
+    <p>Personnes vivant avec le VIH</p>
+  </div>
+  <div class="stat">
+    <h3>1,3 million</h3>
+    <p>Nouvelles infections</p>
+  </div>
+  <div class="stat">
+    <h3>630 000</h3>
+    <p>Décès liés au sida</p>
+  </div>
+  <div class="stat">
+    <h3>31,6 millions</h3>
+    <p>Personnes sous traitement</p>
+  </div>
+</div>
 
-    <div class="myth">
-        <h3>❌ Mythe : Une personne vivant avec le VIH ne peut pas vivre normalement.</h3>
-        <p>
-            ✅ Réalité : Grâce aux traitements, les personnes vivant
-            avec le VIH peuvent mener une vie longue et active.
-        </p>
-    </div>
+<p>Estimations mondiales publiées par l'ONUSIDA dans son rapport 2025.</p>
 
-    <div class="myth">
-        <h3>❌ Mythe : On peut reconnaître le VIH à l'apparence.</h3>
-        <p>
-            ✅ Réalité : Seul un test de dépistage permet de connaître
-            son statut sérologique.
-        </p>
-    </div>
+<br>
+<h3 style="color:var(--cyan)">Répartition géographique</h3>
+
+<div class="region"><span>Afrique orientale et australe</span><strong>21,1 millions</strong></div>
+<div class="region"><span>Asie et Pacifique</span><strong>7,7 millions</strong></div>
+<div class="region"><span>Afrique occidentale et centrale</span><strong>5,2 millions</strong></div>
+<div class="region"><span>Amérique latine</span><strong>2,5 millions</strong></div>
+<div class="region"><span>Europe occidentale et centrale et Amérique du Nord</span><strong>2,4 millions</strong></div>
+<div class="region"><span>Europe orientale et Asie centrale</span><strong>2,1 millions</strong></div>
+<div class="region"><span>Caraïbes</span><strong>340 000</strong></div>
+<div class="region"><span>Moyen-Orient et Afrique du Nord</span><strong>240 000</strong></div>
+
+<div class="notice">
+  <p><strong>À savoir :</strong> l'Afrique orientale et australe compte le plus grand nombre de personnes vivant avec le VIH. Ces chiffres ne représentent pas le risque individuel de chaque habitant.</p>
+</div>
+
+<br>
+<h3 style="color:var(--cyan)">Les progrès de la lutte contre le VIH</h3>
+
+<img class="banner-image"
+src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1600&q=85"
+alt="Professionnels de santé travaillant ensemble">
+
+<ul class="list">
+  <li>Les nouvelles infections ont diminué depuis 2010.</li>
+  <li>Les décès liés au sida ont fortement diminué depuis 2010.</li>
+  <li>Les traitements antirétroviraux permettent de contrôler le virus.</li>
+  <li>Le dépistage et la sensibilisation jouent un rôle essentiel.</li>
+</ul>
+
+<p class="source">Source : ONUSIDA, fiche d'information mondiale 2025, données estimées pour 2024.</p>
 </section>
 
-<section class="cta">
-    <h2>Brisons le silence. <span>Pas les droits.</span></h2>
+<!-- MYTHES -->
+<section id="mythes">
+<div class="heading">
+  <div class="tag">05 / IDÉES REÇUES</div>
+  <h2>Mythes et réalités.</h2>
+  <p>La désinformation favorise la peur et la discrimination.</p>
+</div>
 
-    <p>
-        Informer, prévenir et soutenir.
-        Chaque personne mérite le respect, la dignité
-        et l'accès aux soins.
-    </p>
+<div class="myth">
+  <h3>MYTHE : le VIH se transmet par les câlins.</h3>
+  <p>RÉALITÉ : les câlins et les poignées de main ne transmettent pas le VIH.</p>
+</div>
 
-    <a href="#accueil" class="btn">Retour en haut ↑</a>
+<div class="myth">
+  <h3>MYTHE : avoir le VIH signifie avoir le sida.</h3>
+  <p>RÉALITÉ : le VIH est le virus, tandis que le sida est le stade avancé de l'infection.</p>
+</div>
+
+<div class="myth">
+  <h3>MYTHE : le VIH ne concerne que certaines personnes.</h3>
+  <p>RÉALITÉ : toute personne exposée à une situation de transmission peut contracter le VIH.</p>
+</div>
+
+<div class="myth">
+  <h3>MYTHE : il n'existe aucun traitement.</h3>
+  <p>RÉALITÉ : les traitements antirétroviraux permettent de contrôler le virus.</p>
+</div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="dark" id="conclusion">
+<div class="split">
+<div>
+  <div class="tag">06 / CONCLUSION</div>
+  <h2>Le savoir est une protection.</h2>
+  <p>
+    La lutte contre le VIH ne repose pas uniquement sur la médecine.
+    Elle dépend aussi de l'éducation, de la prévention, du dépistage
+    et de la solidarité.
+  </p>
+  <br>
+  <p style="color:var(--cyan);font-weight:800">
+    INFORMONS. PRÉVENONS. AGISSONS.
+  </p>
+</div>
+
+<img class="large-image"
+src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1100&q=85"
+alt="Recherche et innovation médicale">
+</div>
 </section>
 
 </main>
 
 <footer>
-    <p>© 2026 VIH AWARENESS | Projet de sensibilisation</p>
-    <p style="margin-top:12px;">
-        Informer pour prévenir. Comprendre pour agir.
-    </p>
+  <h2>VIH<span>+</span> AWARENESS</h2>
+  <p>Comprendre le VIH, c'est déjà agir contre sa propagation.</p>
+  <p>Site éducatif de sensibilisation • Informations à but pédagogique</p>
+  <p class="source">Sources : ONUSIDA et Organisation mondiale de la santé (OMS).</p>
+  <p>© 2026 • VIH Awareness</p>
 </footer>
 
 </body>
